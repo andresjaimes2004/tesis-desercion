@@ -85,6 +85,7 @@ La Fase 1 (comprensión del negocio) se desarrolla en el documento del trabajo d
 
 - Archivo: `powerbi/tablero_desercion.pbix`, hecho en Power BI Desktop 2.159.1231.0 (64 bits).
   Quien no tenga Power BI puede consultar `powerbi/tablero_desercion.pdf`.
+- Tema de colores y tipografía: `powerbi/tema_legibilidad_tablero.json` (Ver > Temas > Buscar temas).
 - Fuente de datos: `powerbi/tablero_desercion.xlsx` (hojas Estudiantes, Predicciones, Calibracion,
   Metricas, ImportanciaSHAP, Asociacion y Control). Si el Excel cambia de ubicación, actualizar la
   ruta en Transformar datos > Configuración de origen de datos > Cambiar origen.
