@@ -52,6 +52,55 @@ CODES_ES = {
 BINARY_ES = {"Daytime/evening attendance": {1: "Diurna", 0: "Nocturna"},
              "Gender": {1: "Hombre", 0: "Mujer"}}
 
+# Códigos de formación y ocupación de los padres, traducidos de la documentación oficial del conjunto
+# (UCI Machine Learning Repository, id 697; Realinho et al., 2022). Segunda revisión del jurado.
+QUALIF = {
+    1: "Secundaria (12.º año) o equivalente", 2: "Superior: bachiller universitario", 3: "Superior: licenciatura",
+    4: "Superior: maestría", 5: "Superior: doctorado", 6: "Cursó estudios superiores sin título",
+    9: "12.º año sin terminar", 10: "11.º año sin terminar", 11: "7.º año (plan antiguo)", 12: "Otro: 11.º año",
+    13: "Curso complementario de secundaria, 2.º año", 14: "10.º año", 18: "Curso general de comercio",
+    19: "Básica, 3.er ciclo (9.º a 11.º año) o equivalente", 20: "Curso complementario de secundaria",
+    22: "Curso técnico-profesional", 25: "Curso complementario de secundaria sin terminar", 26: "7.º año",
+    27: "2.º ciclo de secundaria general", 29: "9.º año sin terminar", 30: "8.º año",
+    31: "Curso general de administración y comercio", 33: "Contabilidad y administración complementaria",
+    34: "Desconocida", 35: "No sabe leer ni escribir", 36: "Sabe leer sin haber cursado 4.º año",
+    37: "Básica, 1.er ciclo (4.º o 5.º año) o equivalente", 38: "Básica, 2.º ciclo (6.º a 8.º año) o equivalente",
+    39: "Curso de especialización tecnológica", 40: "Superior: licenciatura (1.er ciclo)",
+    41: "Estudios superiores especializados", 42: "Curso técnico superior profesional",
+    43: "Superior: maestría (2.º ciclo)", 44: "Superior: doctorado (3.er ciclo)"}
+OCCUP = {
+    0: "Estudiante", 1: "Directivos y cargos ejecutivos", 2: "Especialistas intelectuales y científicos",
+    3: "Técnicos y profesionales de nivel intermedio", 4: "Personal administrativo",
+    5: "Servicios personales, seguridad y ventas", 6: "Agricultores y trabajadores calificados agropecuarios, pesqueros y forestales",
+    7: "Trabajadores calificados de la industria, la construcción y artesanos", 8: "Operadores de máquinas y montadores",
+    9: "Trabajadores no calificados", 10: "Fuerzas armadas", 90: "Otra situación", 99: "Sin información",
+    101: "Oficiales de las fuerzas armadas", 102: "Sargentos de las fuerzas armadas", 103: "Otro personal de las fuerzas armadas",
+    112: "Directores de servicios administrativos y comerciales", 114: "Directores de hotelería, restaurantes, comercio y otros servicios",
+    121: "Especialistas en ciencias físicas, matemáticas e ingeniería", 122: "Profesionales de la salud", 123: "Docentes",
+    124: "Especialistas en finanzas, contabilidad y organización", 125: "Especialistas en TIC",
+    131: "Técnicos intermedios de ciencias e ingeniería", 132: "Técnicos intermedios de la salud",
+    134: "Técnicos intermedios de servicios jurídicos, sociales, deportivos y culturales", 135: "Técnicos en TIC",
+    141: "Oficinistas y operadores de procesamiento de datos", 143: "Operadores de datos contables, estadísticos y financieros",
+    144: "Otro personal de apoyo administrativo", 151: "Trabajadores de servicios personales", 152: "Vendedores",
+    153: "Trabajadores de cuidado personal", 154: "Personal de protección y seguridad",
+    161: "Agricultores y trabajadores agropecuarios calificados", 163: "Agricultores, pescadores, cazadores y recolectores de subsistencia",
+    171: "Trabajadores calificados de la construcción (excepto electricistas)", 172: "Trabajadores calificados de metalurgia y metalmecánica",
+    173: "Trabajadores calificados de impresión, instrumentos de precisión y joyería", 174: "Trabajadores calificados de electricidad y electrónica",
+    175: "Trabajadores de alimentos, madera, confección y otros oficios", 181: "Operadores de instalaciones fijas y máquinas",
+    182: "Montadores", 183: "Conductores y operadores de equipos móviles", 191: "Trabajadores de limpieza",
+    192: "Trabajadores no calificados agropecuarios, pesqueros y forestales",
+    193: "Trabajadores no calificados de minería, construcción, industria y transporte",
+    194: "Ayudantes de preparación de alimentos", 195: "Vendedores ambulantes y de servicios en la calle"}
+MODIF_EXACT = {"Matrícula al día", "Deudor", "Becario"}
+MODIF_PREFIX = ("Unidades", "Nota promedio", "Evaluaciones", "Sin unidades")
+def modificable(label):
+    return label in MODIF_EXACT or label.startswith(MODIF_PREFIX)
+for _k in ("Mother's qualification", "Father's qualification"):
+    CODES_ES[_k] = QUALIF
+for _k in ("Mother's occupation", "Father's occupation"):
+    CODES_ES[_k] = OCCUP
+
+
 
 def _col(df, name):
     """Nombre real de la columna, sin importar mayúsculas (p. ej. 'Marital Status')."""
@@ -113,7 +162,9 @@ def _top_factors(exp, df, cols, X_raw, k=3):
                 shown = f"código {int(shown)}"
             elif isinstance(shown, (int, float, np.integer, np.floating)):
                 shown = f"{float(shown):g}".replace(".", ",")
-            txt.append(f"{config.etiqueta(var)}: {shown}")
+            label = config.etiqueta(var)
+            tag = "modificable" if modificable(label) else "no modificable"
+            txt.append(f"{label}: {shown} ({tag})")
         rows.append(txt + [""] * (k - len(txt)))
     return pd.DataFrame(rows, index=X_raw.index, columns=[f"Factor {i + 1}" for i in range(k)])
 
@@ -161,7 +212,8 @@ def calibration_table(pred):
     del puntaje: 'de cada 100 estudiantes con este puntaje, X desertaron')."""
     t = pred[pred["Origen"] == "Prueba"].copy()
     bins = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.01]
-    labels = ["0–10", "10–20", "20–30", "30–40", "40–50", "50–60", "60–70", "70–80", "80–90", "90–100"]
+    labels = ["[0, 10)", "[10, 20)", "[20, 30)", "[30, 40)", "[40, 50)", "[50, 60)", "[60, 70)",
+              "[70, 80)", "[80, 90)", "[90, 100]"]  # cada rango incluye el límite inferior; el último incluye 100
     t["Rango de puntaje"] = pd.cut(t["Puntaje de riesgo"], bins, labels=labels, right=False).astype(str)
     g = t.groupby(["Momento", "Orden momento", "Rango de puntaje"], observed=True).agg(
         Estudiantes=("ID", "size"), Desertores=("Desertó", "sum"),

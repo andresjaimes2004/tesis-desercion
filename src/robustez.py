@@ -217,8 +217,21 @@ def calibration_alternatives(df, idx_train, idx_test, name, params, moment="seme
 
 
 # ---------------------------------------------------------------- 5. subgrupos
+def wilson_ci(k, n, conf=0.95):
+    """Intervalo de confianza de Wilson para una proporción k/n."""
+    if n == 0:
+        return np.nan, np.nan
+    z = stats.norm.ppf(1 - (1 - conf) / 2)
+    phat = k / n
+    den = 1 + z ** 2 / n
+    center = (phat + z ** 2 / (2 * n)) / den
+    half = z * np.sqrt(phat * (1 - phat) / n + z ** 2 / (4 * n ** 2)) / den
+    return center - half, center + half
+
+
 def subgroup_performance(df, idx_test, p, threshold):
-    """Sensibilidad y precisión del modelo por género, grupo de edad y jornada (revisión básica de equidad)."""
+    """Sensibilidad y precisión del modelo por género, grupo de edad y jornada (revisión básica de equidad),
+    con intervalos de confianza de Wilson al 95 %."""
     te = df.loc[idx_test].copy()
     te["p"] = p
     te["alerta"] = (te["p"] >= threshold).astype(int)
@@ -235,5 +248,9 @@ def subgroup_performance(df, idx_test, p, threshold):
             rows.append({"variable": var, "grupo": str(level), "estudiantes": len(sub), "desertores": int(y.sum()),
                          "sensibilidad": tp / y.sum() if y.sum() else np.nan,
                          "precision": tp / a.sum() if a.sum() else np.nan,
-                         "tasa_alerta": a.mean()})
+                         "tasa_alerta": a.mean(),
+                         "alertas": int(a.sum()), "verdaderos_positivos": tp})
+            r = rows[-1]
+            r["sens_ic95_inf"], r["sens_ic95_sup"] = wilson_ci(tp, int(y.sum()))
+            r["prec_ic95_inf"], r["prec_ic95_sup"] = wilson_ci(tp, int(a.sum()))
     return pd.DataFrame(rows)
