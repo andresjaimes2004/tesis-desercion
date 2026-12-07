@@ -39,7 +39,7 @@ criterios de éxito: sensibilidad ≥ 0,80, precisión ≥ 0,70 y Brier < 0,218 
 | --- | --- | --- |
 | `notebooks/` | Cuadernos numerados en orden de ejecución | 2 a 6 |
 | `src/` | Funciones que usan los cuadernos (ver tabla siguiente) | 2 a 6 |
-| `reports/` | Tablas de resultados (CSV), especificación del modelo final (`modelo_final.json`) y entorno (`entorno.json`) | 2 a 5 |
+| `reports/` | Tablas de resultados (CSV), especificación del modelo final (`modelo_final.json`), entorno (`entorno.json`) y el script de la alternativa con las 38 variables (`alternativa_xgb_completo_script.py`) | 2 a 5 |
 | `reports/figures/` | Figuras que van al documento | 2 a 5 |
 | `powerbi/` | Tablero (.pbix), su exportación en PDF y Excel de entrada | 6 |
 | `data/` | Se crea al ejecutar: `raw/` guarda el dataset descargado de UCI y `processed/` las salidas de la preparación. No se versiona | 2 y 3 |
@@ -57,6 +57,8 @@ misma semilla.
 | `models.py` | Modelos base y comparación de estrategias frente al desbalance (OE2) |
 | `evaluation.py` | Optimización, selección del modelo, umbral y evaluación final (OE3) |
 | `explain.py` | Valores SHAP del modelo final (OE3) |
+| `robustez.py` | Análisis de robustez: fuga temporal, sin variables financieras, DeLong, calibración y desempeño por subgrupo (OE3) |
+| `seleccion_pliegue.py` | Selección de variables solo con el entrenamiento y dentro de cada pliegue, y robustez conjunta (OE3) |
 | `export.py` | Tablas del archivo de Power BI (OE4) |
 | `utils.py` | Semilla y registro del entorno |
 
@@ -69,6 +71,8 @@ misma semilla.
 | 02 | `02_preparacion.ipynb` | 3. Preparación de los datos | Consistencia, partición 80/20 y variables por momento (OE2) |
 | 03 | `03_modelado.ipynb` | 4. Modelado | Cinco modelos base × tres estrategias frente al desbalance × tres momentos (OE2) |
 | 04 | `04_evaluacion_shap.ipynb` | 5. Evaluación | Optimización, modelo final, umbral, evaluación en prueba y SHAP (OE3) |
+| 04b | `04b_robustez.ipynb` | 5. Evaluación | Fuga temporal, modelo sin variables financieras, prueba de DeLong, calibración y desempeño por subgrupo con intervalos de Wilson (OE3) |
+| 04c | `04c_seleccion_por_pliegue.ipynb` | 5. Evaluación | Repite la selección de variables sin usar la prueba, recalcula las comparaciones afectadas y estima la robustez conjunta (OE3) |
 | 05 | `05_exportacion_powerbi.ipynb` | 6. Despliegue | Genera `powerbi/tablero_desercion.xlsx` y verifica sus cifras (OE4) |
 
 La Fase 1 (comprensión del negocio) se desarrolla en el documento del trabajo de grado.
@@ -77,7 +81,8 @@ La Fase 1 (comprensión del negocio) se desarrolla en el documento del trabajo d
 
 1. Abrir `notebooks/00_configuracion_entorno.ipynb` en Colab y ejecutar todas las celdas.
    La primera celda clona este repositorio; si Colab pide reiniciar la sesión, reiniciar y continuar.
-2. Ejecutar los demás cuadernos en orden (01 a 05). Cada uno prepara su propio entorno al inicio.
+2. Ejecutar los demás cuadernos en orden (01, 02, 03, 04, 04b, 04c y 05). Cada uno prepara su propio
+   entorno al inicio. Los cuadernos 04b y 04c usan resultados que los cuadernos 03 y 04 guardan en `reports/`.
 3. Los cuadernos 03, 04 y 05 terminan empaquetando sus resultados en un .zip; su contenido se sube
    a `reports/` (y a `powerbi/` en el caso del 05) para conservarlo en el repositorio.
 
