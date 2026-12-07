@@ -1,0 +1,92 @@
+{
+ "no_signif_4424": [
+  "Curricular units 1st sem (credited)",
+  "Curricular units 2nd sem (credited)",
+  "Educational special needs",
+  "Inflation rate",
+  "International",
+  "Nacionality",
+  "Unemployment rate"
+ ],
+ "no_signif_entrenamiento": [
+  "Curricular units 1st sem (credited)",
+  "Curricular units 2nd sem (credited)",
+  "Educational special needs",
+  "Inflation rate",
+  "International",
+  "Nacionality",
+  "Unemployment rate"
+ ],
+ "entrenamiento_igual_4424": true,
+ "pliegues": [
+  {
+   "pliegue": 1,
+   "no_signif": [
+    "Curricular units 1st sem (credited)",
+    "Curricular units 2nd sem (credited)",
+    "Educational special needs",
+    "International",
+    "Nacionality",
+    "Unemployment rate"
+   ],
+   "difiere_en": [
+    "Inflation rate"
+   ]
+  },
+  {
+   "pliegue": 2,
+   "no_signif": [
+    "Curricular units 1st sem (credited)",
+    "Curricular units 2nd sem (credited)",
+    "Educational special needs",
+    "Inflation rate",
+    "International",
+    "Nacionality",
+    "Unemployment rate"
+   ],
+   "difiere_en": []
+  },
+  {
+   "pliegue": 3,
+   "no_signif": [
+    "Curricular units 1st sem (credited)",
+    "Curricular units 2nd sem (credited)",
+    "Educational special needs",
+    "Inflation rate",
+    "International",
+    "Nacionality",
+    "Unemployment rate"
+   ],
+   "difiere_en": []
+  },
+  {
+   "pliegue": 4,
+   "no_signif": [
+    "Curricular units 1st sem (credited)",
+    "Curricular units 2nd sem (credited)",
+    "Educational special needs",
+    "Inflation rate",
+    "International",
+    "Nacionality",
+    "Unemployment rate"
+   ],
+   "difiere_en": []
+  },
+  {
+   "pliegue": 5,
+   "no_signif": [
+    "Curricular units 1st sem (credited)",
+    "Educational special needs",
+    "GDP",
+    "Inflation rate",
+    "International",
+    "Nacionality",
+    "Unemployment rate"
+   ],
+   "difiere_en": [
+    "Curricular units 2nd sem (credited)",
+    "GDP"
+   ]
+  }
+ ]
+}
