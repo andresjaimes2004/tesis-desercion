@@ -1,0 +1,57 @@
+﻿codigo,nivel,archivo,prueba,descripcion,resultado,segundos
+PU-01,Unitaria,tests.test_01_datos,test_binarizacion_objetivo,Dropout pasa a 1; Enrolled y Graduate pasan a 0.,Aprobada,0.01
+PU-02,Unitaria,tests.test_01_datos,test_binarizacion_no_modifica_original,La función devuelve una copia y no altera el DataFrame de entrada.,Aprobada,0.001
+PU-03,Unitaria,tests.test_01_datos,test_variables_por_momento,Cada momento solo recibe la información disponible hasta ese punto.,Aprobada,0.001
+PU-04,Unitaria,tests.test_01_datos,test_exclusion_de_variables,El parámetro exclude retira las variables indicadas (conjunto reducido).,Aprobada,0.001
+PU-05,Unitaria,tests.test_01_datos,test_momento_invalido,Un momento que no existe produce un error explícito.,Aprobada,0.0
+PU-06,Unitaria,tests.test_01_datos,test_etiquetas_en_espanol[Tuition fees up to date-Matr\xedcula al d\xeda],Las etiquetas que llegan a las figuras y al tablero están en español.,Aprobada,0.0
+PU-06,Unitaria,tests.test_01_datos,"test_etiquetas_en_espanol[Curricular units 2nd sem (approved)-Unidades aprobadas, 2.\xba sem.]",Las etiquetas que llegan a las figuras y al tablero están en español.,Aprobada,0.0
+PU-06,Unitaria,tests.test_01_datos,"test_etiquetas_en_espanol[Curricular units 1st sem (sin inscripcion)-Sin unidades inscritas, 1.er sem.]",Las etiquetas que llegan a las figuras y al tablero están en español.,Aprobada,0.0
+PU-06,Unitaria,tests.test_01_datos,test_etiquetas_en_espanol[Age at enrollment-Edad al ingresar],Las etiquetas que llegan a las figuras y al tablero están en español.,Aprobada,0.0
+PU-07,Unitaria,tests.test_02_analisis,test_benjamini_hochberg_valores_conocidos,El ajuste coincide con el cálculo manual del procedimiento de Benjamini y Hochberg.,Aprobada,0.002
+PU-08,Unitaria,tests.test_02_analisis,test_benjamini_hochberg_no_supera_uno,Ningún valor ajustado supera 1 ni queda por debajo del valor original.,Aprobada,0.001
+PU-09,Unitaria,tests.test_02_analisis,test_agrupacion_de_categorias_raras,Las categorías con menos de 30 registros se agrupan en «Otras».,Aprobada,0.001
+PU-10,Unitaria,tests.test_02_analisis,test_v_de_cramer_en_rango,La V de Cramér queda entre 0 y 1 y la prueba devuelve un valor p válido.,Aprobada,0.006
+PU-11,Unitaria,tests.test_02_analisis,test_mann_whitney_detecta_diferencia,"La variable que genera la deserción en los datos sintéticos sale significativa,",Aprobada,0.002
+PU-12,Unitaria,tests.test_02_analisis,test_tabla_de_asociacion_completa,"Se evalúan las 36 variables predictoras, cada una con su prueba según su tipo.",Aprobada,0.086
+PU-13,Unitaria,tests.test_03_preparacion,test_reglas_de_consistencia_detectan_errores,Las reglas lógicas detectan registros incoherentes introducidos a propósito.,Aprobada,0.003
+PU-14,Unitaria,tests.test_03_preparacion,test_reglas_de_consistencia_sin_errores,Un conjunto coherente no reporta incumplimientos en las reglas de unidades.,Aprobada,0.002
+PU-15,Unitaria,tests.test_03_preparacion,test_indicador_sin_unidades_inscritas,El indicador vale 1 solo cuando el semestre no tiene unidades inscritas.,Aprobada,0.002
+PU-16,Unitaria,tests.test_03_preparacion,test_particion_estratificada_y_reproducible,"La partición es 80/20, sin solapamiento, conserva la proporción y se repite igual.",Aprobada,0.004
+PU-17,Unitaria,tests.test_03_preparacion,test_preprocesador_se_ajusta_solo_con_entrenamiento,El escalado usa la media del entrenamiento: la prueba no influye en la transformación.,Aprobada,0.014
+PU-18,Unitaria,tests.test_03_preparacion,test_categoria_nueva_en_prueba_no_rompe,Una categoría que no apareció en el entrenamiento no produce error al predecir.,Aprobada,0.015
+PU-19,Unitaria,tests.test_03_preparacion,test_smote_nc_solo_actua_al_entrenar,"SMOTE-NC equilibra las clases dentro del pipeline, pero no crea registros al predecir.",Aprobada,0.14
+PU-20,Unitaria,tests.test_04_evaluacion,test_umbral_cumple_la_sensibilidad_objetivo,"El umbral elegido mantiene una sensibilidad de al menos 0,80.",Aprobada,0.006
+PU-21,Unitaria,tests.test_04_evaluacion,test_umbral_es_el_mas_alto_posible,"Subir el umbral un poco más haría caer la sensibilidad por debajo de 0,80.",Aprobada,0.006
+PU-22,Unitaria,tests.test_04_evaluacion,test_metricas_con_caso_calculado_a_mano,"Matriz de confusión, sensibilidad, precisión y Brier coinciden con el cálculo manual.",Aprobada,0.005
+PU-23,Unitaria,tests.test_04_evaluacion,test_regla_de_parsimonia_elige_el_mejor,"Con los valores reales de la Tabla 7 (diferencia 0,0034 > EE 0,0022) gana XGBoost.",Aprobada,0.001
+PU-24,Unitaria,tests.test_04_evaluacion,test_regla_de_parsimonia_prefiere_el_simple,"Si la regresión logística queda a menos de un error estándar, se elige por simple.",Aprobada,0.001
+PU-25,Unitaria,tests.test_04_evaluacion,test_criterios_de_exito,La tabla de criterios marca correctamente lo que cumple y lo que no.,Aprobada,0.001
+PU-26,Unitaria,tests.test_04_evaluacion,test_intervalo_bootstrap_contiene_la_estimacion,El intervalo de confianza bootstrap contiene la estimación puntual.,Aprobada,0.861
+PI-01,Integración (resultados),tests.test_05_resultados,test_particion_guardada,"La partición guardada tiene 3.539 y 885 registros, sin solapamiento.",Aprobada,0.004
+PI-02,Integración (resultados),tests.test_05_resultados,test_particion_conserva_la_prevalencia,"Entrenamiento y prueba conservan la tasa de deserción de 32,1 %.",Aprobada,0.002
+PI-03,Integración (resultados),tests.test_05_resultados,test_siete_variables_no_significativas,Las pruebas de asociación dejan siete variables candidatas a excluir.,Aprobada,0.002
+PI-04,Integración (resultados),tests.test_05_resultados,test_seleccion_por_pliegue_coincide_con_entrenamiento,La selección repetida solo con el entrenamiento produce las mismas siete variables.,Aprobada,0.002
+PI-05,Integración (resultados),tests.test_05_resultados,test_noventa_combinaciones_de_modelos_base,La Fase 4 evaluó 5 algoritmos × 3 estrategias × 3 momentos × 2 conjuntos = 90.,Aprobada,0.002
+PI-06,Integración (resultados),tests.test_05_resultados,test_smote_nunca_mejora_auc_ni_brier,SMOTE-NC tuvo menor AUC-ROC y mayor Brier que «sin balanceo» en los 15 casos.,Aprobada,0.005
+PI-07,Integración (resultados),tests.test_05_resultados,test_regla_de_parsimonia_en_conjuntos,"El conjunto reducido se acepta en 14 de 15 casos; la excepción es XGBoost, 1.er semestre.",Aprobada,0.002
+PI-08,Integración (resultados),tests.test_05_resultados,test_seleccion_del_modelo_final,XGBoost tiene el mayor AUC en validación y supera a la regresión logística por más de un EE.,Aprobada,0.002
+PI-09,Integración (resultados),tests.test_05_resultados,test_especificacion_coincide_con_la_evaluacion,Los umbrales y el número de variables de modelo_final.json son los de la evaluación.,Aprobada,0.002
+PI-10,Integración (resultados),tests.test_05_resultados,test_metricas_coinciden_con_la_matriz_de_confusion,"Sensibilidad y precisión reportadas se reconstruyen desde VP, FP y FN.",Aprobada,0.002
+PI-11,Integración (resultados),tests.test_05_resultados,test_criterios_de_exito_guardados,"Al cierre del 2.º semestre se cumplen sensibilidad ≥ 0,80, precisión ≥ 0,70 y Brier < 0,218.",Aprobada,0.002
+PI-12,Integración (resultados),tests.test_05_resultados,test_auc_final_supera_a_la_referencia,"En la prueba, XGBoost supera el AUC-ROC de la regresión logística de referencia.",Aprobada,0.001
+PT-01,Tablero (libro de Excel),tests.test_06_tablero,test_siete_hojas,El libro tiene las siete hojas que leen las consultas de Power Query.,Aprobada,2.198
+PT-02,Tablero (libro de Excel),tests.test_06_tablero,test_un_registro_por_estudiante,Estudiantes tiene 4.424 filas con ID único y 1.421 desertores.,Aprobada,0.001
+PT-03,Tablero (libro de Excel),tests.test_06_tablero,test_un_puntaje_por_estudiante_y_momento,Predicciones tiene 13.272 filas: cada estudiante en cada uno de los tres momentos.,Aprobada,0.002
+PT-04,Tablero (libro de Excel),tests.test_06_tablero,test_origen_respeta_la_particion,Los estudiantes de prueba se puntúan con «Prueba» y los de entrenamiento con,Aprobada,0.006
+PT-05,Tablero (libro de Excel),tests.test_06_tablero,test_puntaje_en_rango,El puntaje de riesgo está entre 0 y 100.,Aprobada,0.001
+PT-06,Tablero (libro de Excel),tests.test_06_tablero,test_alerta_coherente_con_umbral,La alerta se emite cuando el puntaje alcanza el umbral del momento (tolerancia de,Aprobada,0.003
+PT-07,Tablero (libro de Excel),tests.test_06_tablero,test_metricas_recalculadas_desde_las_predicciones,"Con las alertas de la prueba se reconstruyen VP, FP, FN y VN de la hoja Metricas.",Aprobada,0.009
+PT-08,Tablero (libro de Excel),tests.test_06_tablero,test_hoja_de_control,Las cifras de control coinciden con las que se recalculan del propio libro.,Aprobada,0.003
+PT-09,Tablero (libro de Excel),tests.test_06_tablero,test_calibracion_cubre_la_prueba,Los diez rangos de la hoja Calibracion suman los 885 estudiantes de prueba por momento.,Aprobada,0.001
+PT-10,Tablero (libro de Excel),tests.test_06_tablero,test_factores_explicativos,Cada alerta trae al menos un factor explicativo con su etiqueta de modificable o no.,Aprobada,0.003
+PR-01,Reproducción con datos reales,tests.test_07_reproduccion,test_conjunto_descargado,"El conjunto tiene 4.424 registros, sin faltantes, y 1.421 casos de deserción.",Aprobada,0.022
+PR-02,Reproducción con datos reales,tests.test_07_reproduccion,test_consistencia_logica,Ningún registro incumple las reglas lógicas de la Fase 3.,Aprobada,0.002
+PR-03,Reproducción con datos reales,tests.test_07_reproduccion,test_particion_se_reproduce,Con la semilla 42 se obtiene exactamente la partición guardada en reports/particion.csv.,Aprobada,0.005
+PR-04,Reproducción con datos reales,tests.test_07_reproduccion,test_seleccion_de_variables_sin_fuga,Las pruebas de asociación con solo el entrenamiento dejan las mismas siete variables.,Aprobada,0.106
+PR-05,Reproducción con datos reales,tests.test_07_reproduccion,test_modelo_final_se_reproduce,Al reentrenar el modelo final se obtienen las mismas métricas de prueba de la Tabla 10.,Aprobada,4.971

@@ -4,3 +4,5 @@ __pycache__/
 .env
 data/processed/*
 !data/processed/.gitkeep
+data/raw/*
+reports/pruebas_junit.xml
