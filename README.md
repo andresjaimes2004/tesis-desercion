@@ -43,7 +43,7 @@ criterios de éxito: sensibilidad ≥ 0,80, precisión ≥ 0,70 y Brier < 0,218 
 | `reports/figures/` | Figuras que van al documento | 2 a 5 |
 | `powerbi/` | Tablero (.pbix), su exportación en PDF y Excel de entrada | 6 |
 | `tests/` | Pruebas automáticas con pytest: unitarias, de integración, del tablero y de reproducción | 2 a 6 |
-| `docs/` | Manual técnico (`manual_tecnico.md`) y manual de uso, actualización y modificación del tablero (`manual_tablero.pdf`) | 6 |
+| `docs/` | Manual técnico (`manual_tecnico.md`) y manual de uso, actualización y modificación del tablero, en Word (`Manual_tablero_desercion_PowerBI.docx`) y en PDF (`manual_tablero.pdf`) | 6 |
 | `data/` | Se crea al ejecutar: `raw/` guarda el dataset descargado de UCI y `processed/` las salidas de la preparación. No se versiona | 2 y 3 |
 
 El modelo final no se guarda serializado: `reports/modelo_final.json` registra el algoritmo, los

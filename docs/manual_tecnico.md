@@ -2,8 +2,9 @@
 
 Este manual explica cómo ejecutar el código del trabajo de grado *Sistema de detección temprana del
 riesgo de deserción estudiantil*, cómo comprobar que funciona con las pruebas automáticas y cómo
-regenerar los archivos que usa el tablero. El uso del tablero está en
-[`manual_tablero.pdf`](manual_tablero.pdf).
+regenerar los archivos que usa el tablero. El uso del tablero está en el manual del tablero, en Word
+([`Manual_tablero_desercion_PowerBI.docx`](Manual_tablero_desercion_PowerBI.docx)) y en PDF
+([`manual_tablero.pdf`](manual_tablero.pdf)).
 
 ## 1. Requisitos
 
