@@ -42,6 +42,8 @@ criterios de éxito: sensibilidad ≥ 0,80, precisión ≥ 0,70 y Brier < 0,218 
 | `reports/` | Tablas de resultados (CSV), especificación del modelo final (`modelo_final.json`), entorno (`entorno.json`) y el script de la alternativa con las 38 variables (`alternativa_xgb_completo_script.py`) | 2 a 5 |
 | `reports/figures/` | Figuras que van al documento | 2 a 5 |
 | `powerbi/` | Tablero (.pbix), su exportación en PDF y Excel de entrada | 6 |
+| `tests/` | Pruebas automáticas con pytest: unitarias, de integración, del tablero y de reproducción | 2 a 6 |
+| `docs/` | Manual técnico (`manual_tecnico.md`) y manual de uso, actualización y modificación del tablero (`manual_tablero.pdf`) | 6 |
 | `data/` | Se crea al ejecutar: `raw/` guarda el dataset descargado de UCI y `processed/` las salidas de la preparación. No se versiona | 2 y 3 |
 
 El modelo final no se guarda serializado: `reports/modelo_final.json` registra el algoritmo, los
@@ -61,6 +63,8 @@ misma semilla.
 | `seleccion_pliegue.py` | Selección de variables solo con el entrenamiento y dentro de cada pliegue, y robustez conjunta (OE3) |
 | `export.py` | Tablas del archivo de Power BI (OE4) |
 | `utils.py` | Semilla y registro del entorno |
+| `figuras_decisiones.py` | Figuras del capítulo de decisiones del modelado y del de herramientas y pruebas (sin reentrenar) |
+| `pruebas.py` | Ejecuta las pruebas y guarda `reports/pruebas_resultados.csv` |
 
 ## Cuadernos
 
@@ -74,6 +78,7 @@ misma semilla.
 | 04b | `04b_robustez.ipynb` | 5. Evaluación | Fuga temporal, modelo sin variables financieras, prueba de DeLong, calibración y desempeño por subgrupo con intervalos de Wilson (OE3) |
 | 04c | `04c_seleccion_por_pliegue.ipynb` | 5. Evaluación | Repite la selección de variables sin usar la prueba, recalcula las comparaciones afectadas y estima la robustez conjunta (OE3) |
 | 05 | `05_exportacion_powerbi.ipynb` | 6. Despliegue | Genera `powerbi/tablero_desercion.xlsx` y verifica sus cifras (OE4) |
+| 06 | `06_pruebas.ipynb` | — | Ejecuta las pruebas automáticas y genera las figuras del proceso de decisiones |
 
 La Fase 1 (comprensión del negocio) se desarrolla en el documento del trabajo de grado.
 
@@ -101,6 +106,24 @@ La Fase 1 (comprensión del negocio) se desarrolla en el documento del trabajo d
   tasa real de deserción por tramo de puntaje.
 - Todas las predicciones son fuera de muestra: validación cruzada de 5 pliegues para el
   entrenamiento y el modelo entrenado completo para la prueba.
+
+## Pruebas
+
+```bash
+pip install -r requirements.txt
+python -m src.pruebas          # ejecuta todo y guarda reports/pruebas_resultados.csv
+pytest -m "not lenta"          # omite la prueba que reentrena el modelo final
+```
+
+| Código | Nivel | Archivo | Casos |
+| --- | --- | --- | --- |
+| PU | Unitaria (datos sintéticos) | `tests/test_01` a `test_04` | 26 |
+| PI | Integración con los resultados de `reports/` | `tests/test_05_resultados.py` | 12 |
+| PT | Libro de Excel del tablero | `tests/test_06_tablero.py` | 10 |
+| PR | Reproducción con los datos reales de UCI | `tests/test_07_reproduccion.py` | 5 |
+
+Última ejecución (14/12/2026): 56 ejecuciones (53 casos), todas aprobadas. Las pruebas PR se omiten
+si no hay conexión con UCI. Detalle en `docs/manual_tecnico.md`.
 
 ## Reproducibilidad
 
